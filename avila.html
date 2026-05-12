@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>For My Love ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3,#fad0c4);
+    background-size:400% 400%;
+    animation:bgAnimation 10s ease infinite;
+}
+
+@keyframes bgAnimation{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    width:90%;
+    max-width:750px;
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+    text-align:center;
+    color:white;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:25px;
+    animation:fadeIn 2s ease;
+}
+
+.message{
+    font-size:1.2rem;
+    line-height:1.9;
+    animation:fadeIn 3s ease;
+}
+
+button{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#ff4f81;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px rgba(255,255,255,0.8);
+}
+
+#hiddenMessage{
+    display:none;
+    margin-top:25px;
+    font-size:1.5rem;
+    animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Floating Hearts */
+
+.hearts{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    top:0;
+    left:0;
+}
+
+.heart{
+    position:absolute;
+    bottom:-50px;
+    color:white;
+    animation:float linear infinite;
+    opacity:0.7;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+    10%{
+        opacity:0.8;
+    }
+    100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Mobile Responsive */
+
+@media(max-width:768px){
+    h1{
+        font-size:2rem;
+    }
+
+    .message{
+        font-size:1rem;
+    }
+
+    .container{
+        padding:25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+    <h1>I'm Sorry My Love ❤️</h1>
+
+    <p class="message">
+        My Love,<br><br>
+
+        I know I hurt you, and I am truly sorry from the bottom of my heart.
+        You are the most precious person in my life, and seeing pain in your eyes because of me hurts me deeply.
+
+        I may not have always been the person you deserved,
+        but I promise you today —
+        I will change myself.
+        I will become more understanding, more caring, and a better partner for you every single day.
+
+        Thank you for loving me even when I make mistakes.
+        I never want to lose your smile, your trust, or your love.
+
+        Please forgive me and let me prove my love through my actions.
+
+        <br><br>
+        Forever Yours ❤️
+    </p>
+
+    <button onclick="showLove()">Click Here ❤️</button>
+
+    <div id="hiddenMessage">
+        I Love You More Than Words Can Ever Explain ❤️
+    </div>
+</div>
+
+<!-- Taylor Swift Background Song -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/HkAB1Gavw1Y?si=Kgem1hDuz4lEGLUa"
+title="Taylor Swift Song"
+frameborder="100"
+allow="autoplay"
+allowfullscreen>
+</iframe>
+
+<script>
+function showLove(){
+    document.getElementById("hiddenMessage").style.display = "block";
+}
+
+/* Floating Hearts Generator */
+
+const heartsContainer = document.getElementById('hearts');
+
+for(let i=0; i<30; i++){
+
+    const heart = document.createElement('div');
+
+    heart.classList.add('heart');
+
+    heart.innerHTML = '❤️';
+
+    heart.style.left = Math.random() * 100 + 'vw';
+
+    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+
+    heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+
+    heart.style.animationDelay = Math.random() * 5 + 's';
+
+    heartsContainer.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
